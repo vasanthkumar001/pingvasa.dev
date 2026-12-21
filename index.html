@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vasanth Kumar M — Network Engineer | IT Infrastructure & Operations</title>
+<meta name="description" content="Vasanth Kumar M — Network Engineer in Chennai: LAN/WAN, server management and IT asset inventory. Also a Flutter developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b12; --panel:#0d1420; --panel2:#111b2b; --line:#1d2b42;
+  --text:#dbe7f5; --muted:#7f93ad; --dim:#4a5d77;
+  --ok:#3dffa2; --accent:#38d0ff; --warn:#ffcf4a; --bad:#ff5d73;
+  --grid:rgba(56,208,255,.045);
+}
+:root[data-theme="light"]{
+  --bg:#eef3f9; --panel:#ffffff; --panel2:#f3f7fc; --line:#cfdae8;
+  --text:#0f1c2e; --muted:#51647d; --dim:#8da0b8;
+  --ok:#0a9b5c; --accent:#0a6cff; --warn:#b97800; --bad:#d6304a;
+  --grid:rgba(10,108,255,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,sans-serif;line-height:1.6;overflow-x:clip;transition:background .35s,color .35s;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding:90px 0}
+
+/* top status bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:60;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:.78rem}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:48px}
+.host{color:var(--ok);font-weight:700;white-space:nowrap}
+.host span{color:var(--accent)}
+.menu{display:flex;gap:2px;align-items:center}
+.menu a{padding:6px 11px;color:var(--muted);border-radius:6px;transition:.2s}
+.menu a:hover,.menu a.active{color:var(--text);background:var(--panel2)}
+.clock{color:var(--dim);white-space:nowrap}
+.tbtn{font:inherit;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+.tbtn:hover{border-color:var(--accent)}
+@media(max-width:900px){.menu a:not(.keep){display:none}.clock{display:none}}
+
+/* panels */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;position:relative}
+.ph{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted)}
+.dots{display:flex;gap:6px;margin-right:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--bad)}
+.dots i:nth-child(2){background:var(--warn)}.dots i:nth-child(3){background:var(--ok)}
+.pb{padding:22px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:34px;flex-wrap:wrap}
+.sec-h .n{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:.9rem}
+.sec-h h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sec-h .cmd{font-family:'JetBrains Mono',monospace;color:var(--dim);font-size:.85rem;margin-left:auto}
+
+/* hero */
+.hero{min-height:100vh;padding-top:110px;display:flex;align-items:center;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:.78rem;border:1px solid var(--line);background:var(--panel);padding:7px 14px;border-radius:999px;color:var(--muted);margin-bottom:22px}
+.led{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:blink 2.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+.hero h1{font-size:clamp(2.8rem,8vw,6.2rem);font-weight:800;letter-spacing:-.04em;line-height:.95}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.role{margin-top:20px;font-size:1.15rem;color:var(--muted);max-width:34ch}
+.role b{color:var(--text)}
+.term{margin-top:26px;font-family:'JetBrains Mono',monospace;font-size:.9rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-height:132px}
+.term .p{color:var(--ok)} .term .o{color:var(--muted)} .term .k{color:var(--accent)}
+.caret{display:inline-block;width:8px;height:1em;background:var(--ok);vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{font-family:'JetBrains Mono',monospace;font-size:.88rem;font-weight:700;padding:13px 22px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;transition:.25s}
+.btn.pri{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+:root[data-theme="light"] .btn.pri{color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px -12px var(--accent)}
+.topo{height:min(480px,62vh);overflow:hidden}
+.topo canvas{width:100%;height:calc(100% - 38px);display:block}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.kpi{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:14px 16px}
+.kpi b{font-family:'JetBrains Mono',monospace;font-size:1.7rem;color:var(--accent);display:block;line-height:1.1}
+.kpi span{font-size:.8rem;color:var(--muted)}
+.kpi b span{font:inherit;color:inherit}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.topo{height:300px}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.about p{color:var(--muted);margin-bottom:14px}
+.about p b{color:var(--text)}
+.kv{display:grid;gap:0;font-family:'JetBrains Mono',monospace;font-size:.84rem}
+.kv div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.kv div:last-child{border:0}
+.kv span:first-child{color:var(--dim)}
+.kv span:last-child{text-align:right}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+
+/* domains (racks) */
+.racks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rack{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.3s}
+.rack:hover{border-color:var(--accent);transform:translateY(-4px)}
+.rack-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--panel2);border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--muted)}
+.rack-top .on{color:var(--ok);display:flex;align-items:center;gap:7px}
+.ports{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;padding:14px 16px 0}
+.ports i{height:11px;border-radius:2px;background:var(--line)}
+.ports i.l{background:var(--ok);box-shadow:0 0 6px color-mix(in srgb,var(--ok) 70%,transparent)}
+.ports i.a{background:var(--warn)}
+.rack-b{padding:16px 18px 20px}
+.rack-b h3{font-size:1.35rem;font-weight:800;margin-bottom:6px}
+.rack-b p{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:4px 9px;border-radius:5px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+@media(max-width:900px){.racks{grid-template-columns:1fr}}
+
+/* interface table */
+.tbl{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:.82rem}
+.tbl th{text-align:left;color:var(--dim);font-weight:500;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 14px;border-bottom:1px dashed var(--line);color:var(--text)}
+.tbl tr:hover td{background:var(--panel2)}
+.tbl .up{color:var(--ok)}
+.tbl .grp td{color:var(--accent);background:var(--panel2);font-weight:700}
+.tscroll{overflow-x:auto}
+
+/* log */
+.log{display:grid;gap:16px}
+.entry{display:grid;grid-template-columns:200px 1fr;gap:22px;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px;transition:.3s}
+.entry:hover{border-color:var(--accent)}
+.entry .t{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted)}
+.entry .t b{display:block;color:var(--ok);font-size:.82rem;margin-bottom:4px}
+.entry h3{font-size:1.25rem;font-weight:800}
+.entry .org{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.82rem;margin-bottom:10px}
+.entry ul{list-style:none;display:grid;gap:7px;color:var(--muted);font-size:.95rem}
+.entry li::before{content:"› ";color:var(--ok);font-family:'JetBrains Mono',monospace}
+.entry.cur{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+@media(max-width:760px){.entry{grid-template-columns:1fr;gap:10px}}
+
+/* projects */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;font-family:'JetBrains Mono',monospace;font-size:.82rem}
+.tab{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:6px;cursor:pointer;font:inherit}
+.tab.on{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}
+:root[data-theme="light"] .tab.on{color:#fff}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.pj{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:.3s;border-left:3px solid var(--c)}
+.pj:hover{transform:translateY(-4px);border-color:var(--c)}
+.pj.hide{display:none}
+.pj .id{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--c)}
+.pj h3{font-size:1.2rem;font-weight:800}
+.pj p{color:var(--muted);font-size:.93rem;flex:1}
+
+/* contact */
+.cgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+.big{font-family:'JetBrains Mono',monospace;font-size:clamp(1rem,2.2vw,1.35rem);color:var(--accent);word-break:break-all;display:block;margin:6px 0 20px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{font-family:'JetBrains Mono',monospace;font-size:.84rem;border:1px solid var(--line);border-radius:6px;padding:9px 16px;transition:.2s}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+form{display:grid;gap:14px}
+label{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--ok);display:grid;gap:6px}
+input,textarea{font:inherit;font-family:'JetBrains Mono',monospace;font-size:.9rem;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;outline:none;transition:.2s}
+input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+textarea{min-height:120px;resize:vertical}
+.msg{font-family:'JetBrains Mono',monospace;font-size:.82rem;min-height:1.3em}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--bad)}
+.hp{position:absolute;left:-9999px}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-family:'JetBrains Mono',monospace;font-size:.78rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.prog{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:100;width:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<div class="bar">
+  <div class="wrap">
+    <a href="#top" class="host">ping<span>vasa</span></a>
+    <nav class="menu">
+      <a href="#about">about</a>
+      <a href="#domains">domains</a>
+      <a href="#stack">interfaces</a>
+      <a href="#log">log</a>
+      <a href="#work">work</a>
+      <a href="#contact" class="keep">contact</a>
+      <button class="tbtn" id="themeBtn" aria-label="Toggle theme">dark</button>
+    </nav>
+    <span class="clock" id="clock"></span>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="status"><span class="led"></span> status: online · Chennai, India</div>
+      <h1>Vasanth<br><em>Kumar M</em></h1>
+      <p class="role"><b>Network Engineer</b> in IT Infrastructure &amp; Operations. Networks, servers and IT inventory, kept running and documented.</p>
+      <div class="term" id="term" aria-label="Terminal summary"></div>
+      <div class="cta">
+        <a href="#domains" class="btn pri">./explore</a>
+        <a href="#contact" class="btn">ping me</a>
+      </div>
+    </div>
+    <div>
+      <div class="panel topo">
+        <div class="ph"><span class="dots"><i></i><i></i><i></i></span> topology.live — campus-net</div>
+        <canvas id="topo"></canvas>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b data-count="3">0</b><span>core domains</span></div>
+        <div class="kpi"><b>3.6+</b><span>years in tech</span></div>
+        <div class="kpi"><b><span data-count="21">0</span>k+</b><span>users on an app I shipped</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="about" class="about">
+  <div class="wrap">
+    <div class="sec-h rv"><span class="n">01</span><h2>About</h2><span class="cmd">$ cat about.txt</span></div>
+    <div class="about-grid">
+      <div class="panel rv"><div class="pb">
+        <p>I'm <b>Vasanth Kumar M</b>, a <b>Network Engineer</b> at the <b>FDDI Chennai Campus</b>. I support LAN/WAN connectivity, switches and wireless access points, look after servers, and keep the IT asset inventory and building-wise infrastructure documentation accurate.</p>
+        <p>I also prepare the paperwork that keeps infrastructure running: <b>technical specifications, SLAs and GeM tender documents</b>, and I coordinate with vendors and departments on maintenance and procurement.</p>
+        <p>Before this I spent three years as a <b>Flutter developer</b> and shipped an app to 21,000+ active users, so I understand the applications that depend on the networks I run.</p>
+      </div></div>
+      <div class="panel rv"><div class="ph">whoami</div><div class="pb kv">
+        <div><span>name</span><span>Vasanth Kumar M</span></div>
+        <div><span>role</span><span>Network Engineer</span></div>
+        <div><span>team</span><span>IT Infrastructure &amp; Ops</span></div>
+        <div><span>site</span><span>FDDI Chennai Campus</span></div>
+        <div><span>since</span><span>June 2026</span></div>
+        <div><span>education</span><span>B.E. CSE, CIT Chennai</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="domains">
+  <div class="wrap">
+    <div class="sec-h rv"><span class="n">02</span><h2>Domains</h2><span class="cmd">$ show domains</span></div>
+    <div class="racks" id="racks"></div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-h rv"><span class="n">03</span><h2>Interfaces</h2><span class="cmd">$ show skills brief</span></div>
+    <div class="panel rv"><div class="tscroll"><table class="tbl" id="tbl"></table></div></div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="wrap">
+    <div class="sec-h rv"><span class="n">04</span><h2>Experience log</h2><span class="cmd">$ tail -f career.log</span></div>
+    <div class="log">
+      <div class="entry cur rv">
+        <div class="t"><b>● CURRENT</b>JUN 2026 — PRESENT<br>India</div>
+        <div><h3>Network Engineer, IT Infrastructure &amp; Operations</h3><div class="org">FDDI Chennai Campus</div>
+          <ul>
+            <li>Troubleshoot and support campus LAN/WAN connectivity, network switches, wireless access points and internet infrastructure.</li>
+            <li>Maintain the IT asset inventory and prepare building-wise infrastructure documentation.</li>
+            <li>Prepare SLAs, technical specifications and GeM tender documents for IT infrastructure procurement and maintenance.</li>
+            <li>Coordinate with vendors and internal departments on network maintenance, procurement and infrastructure improvements.</li>
+          </ul></div>
+      </div>
+      <div class="entry rv">
+        <div class="t"><b>ARCHIVED</b>DEC 2023 — MAY 2026<br>India</div>
+        <div><h3>Associate DApp Developer</h3><div class="org">FABC Global</div>
+          <ul>
+            <li>Led end-to-end development of a job platform app as the sole Flutter developer, scaling it to 21,000+ active users.</li>
+            <li>Boosted sales efficiency by 7% through ChatGPT-powered AI integration.</li>
+            <li>Worked with product and business teams, using real-time analytics and user feedback to refine features.</li>
+          </ul></div>
+      </div>
+      <div class="entry rv">
+        <div class="t"><b>ARCHIVED</b>MAY 2023 — NOV 2023<br>Dubai</div>
+        <div><h3>Flutter Developer</h3><div class="org">FABC Global</div>
+          <ul>
+            <li>Worked with blockchain teams on decentralized apps, including Proof-of-Work simulations and smart contract workflows.</li>
+            <li>Fixed critical UI/UX bugs, improving app stability by 35% and reducing crashes by 40%.</li>
+          </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-h rv"><span class="n">05</span><h2>Work &amp; projects</h2><span class="cmd">$ ls ./work</span></div>
+    <div class="tabs rv" id="tabs"></div>
+    <div class="pg" id="pg"></div>
+  </div>
+</section>
+
+<section id="edu">
+  <div class="wrap">
+    <div class="sec-h rv"><span class="n">06</span><h2>Education &amp; certifications</h2><span class="cmd">$ cat credentials</span></div>
+    <div class="racks">
+      <div class="rack rv"><div class="rack-b"><h3>Education</h3><p>B.E. Computer Science<br>CIT, Chennai · May 2023 · CGPA 8.2</p></div></div>
+      <div class="rack rv"><div class="rack-b"><h3>Certifications</h3><div class="chips"><span class="chip">Master's program: Blockchain &amp; Regulatory Framework (Feb 2023)</span><span class="chip">AI-Based Discourse for Banking, ICT Academy</span></div></div></div>
+      <div class="rack rv"><div class="rack-b"><h3>Beyond the job</h3><div class="chips"><span class="chip">Onam Festival Contest: first prize</span><span class="chip">Organised 3 town halls and 2 team games</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-h rv"><span class="n">07</span><h2>Contact</h2><span class="cmd">$ ping vasanth</span></div>
+    <div class="cgrid">
+      <div class="panel rv"><div class="pb">
+        <p style="color:var(--muted)">Open to networking and IT infrastructure roles and conversations.</p>
+        <a class="big" href="mailto:vasanthofficial2019@gmail.com">vasanthofficial2019@gmail.com</a>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/vasanth-kumar-055114248/" target="_blank" rel="noopener">linkedin ↗</a>
+          <a href="https://github.com/vasanthkumar001" target="_blank" rel="noopener">github ↗</a>
+        </div>
+      </div></div>
+      <div class="panel rv"><div class="ph"><span class="dots"><i></i><i></i><i></i></span> send-message.sh</div>
+        <form id="form" class="pb" action="https://formspree.io/f/xdezwlkz" method="POST" novalidate>
+          <label>name&gt;<input name="name" required autocomplete="name"></label>
+          <label>email&gt;<input name="email" type="email" required autocomplete="email"></label>
+          <label>message&gt;<textarea name="message" required></textarea></label>
+          <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn pri" type="submit" id="send">./send</button>
+          <div class="msg" id="msg" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Vasanth Kumar M</span><span>networks · servers · IT inventory · Chennai</span></div></footer>
+
+<script>
+/* ===== EDIT YOUR CONTENT HERE ===== */
+const FORM_ENDPOINT = "https://formspree.io/f/xdezwlkz";
+const CONTACT_EMAIL = "vasanthofficial2019@gmail.com"; // fallback email address
+
+const DOMAINS = [
+  {id:"NET-01", t:"Networking", d:"Campus LAN/WAN connectivity, switches, wireless access points and internet troubleshooting.", chips:["LAN/WAN","TCP/IP","VLAN","DHCP","Switches","Wireless APs"], lit:[0,1,2,3,4,5,6,8,9]},
+  {id:"SRV-02", t:"Server Management", d:"Looking after the servers and services that campus users and applications rely on.", chips:["Administration","Maintenance","Monitoring"], lit:[0,1,3,4,6,7]},
+  {id:"INV-03", t:"IT Inventory", d:"IT asset inventory and building-wise infrastructure documentation, kept current.", chips:["Asset Inventory","Documentation","SLAs","GeM Tenders"], lit:[0,1,2,3,4,5,6,7,8,9,10]}
+];
+
+const IFACES = {
+  "Networking": [["LAN/WAN","Campus connectivity"],["TCP/IP","Addressing and routing basics"],["VLAN","Segmentation"],["DHCP","Address assignment"],["Network Switches","Switching"],["Wireless Access Points","Wi-Fi coverage"],["Network Troubleshooting","Fault finding"],["Cisco Packet Tracer","Simulation and practice"]],
+  "Server Management": [["Server Administration","Day-to-day upkeep"],["Monitoring","Health checks"],["Maintenance","Updates and fixes"]],
+  "IT Inventory & Operations": [["IT Asset Inventory","Tracking equipment"],["Infrastructure Documentation","Building-wise records"],["SLA Preparation","Service agreements"],["Technical Specifications","Procurement specs"],["GeM Tender Documentation","Government procurement"],["Vendor Coordination","Maintenance and supply"]],
+  "Software (previous career)": [["Flutter / Dart","Cross-platform apps"],["Bloc, Provider, GetX","State management"],["REST APIs, Firebase","Backend integration"],["Git, GitHub Actions, Postman","Tooling and CI"]]
+};
+
+const PROJECTS = [
+  {id:"INF-01", title:"IT Asset Inventory", cat:"Infrastructure", desc:"Maintaining the campus IT asset inventory and preparing building-wise infrastructure documentation.", tags:["IT Inventory","Documentation"], c:"#3dffa2"},
+  {id:"INF-02", title:"Campus Network Support", cat:"Infrastructure", desc:"Supporting LAN/WAN connectivity, network switches, wireless access points and internet troubleshooting.", tags:["LAN/WAN","Switches","Wireless APs"], c:"#38d0ff"},
+  {id:"INF-03", title:"Server Management", cat:"Infrastructure", desc:"Looking after the servers and services that campus users and applications depend on.", tags:["Servers","Operations"], c:"#ffcf4a"},
+  {id:"INF-04", title:"SLAs and GeM Tenders", cat:"Infrastructure", desc:"Preparing SLAs, technical specifications and GeM tender documents for IT procurement and maintenance.", tags:["SLA","GeM","Procurement"], c:"#ff7a59"},
+  {id:"APP-01", title:"D5ART Web3 Marketplace", cat:"Flutter", desc:"Cross-platform skill marketplace app scaled to 21,000+ active users on Android and iOS. Load times down 30%, crash reports down 40%.", tags:["Flutter","Bloc","REST API","Firebase"], c:"#9b8cff"},
+  {id:"APP-02", title:"D5ART LMS", cat:"Flutter", desc:"Learning management app with video courses, quizzes and progress tracking, serving 5,000+ learners.", tags:["Flutter","GetX","REST API"], c:"#5aa8ff"},
+  {id:"APP-03", title:"CryptWallet", cat:"Flutter", desc:"Secure multi-chain wallet with encrypted storage, biometric login and QR transfers. Latency down 25%.", tags:["Flutter","Provider","REST API"], c:"#ff6fa8"}
+];
+/* ================================== */
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+$("#yr").textContent=new Date().getFullYear();
+
+// theme
+const root=document.documentElement, tb=$("#themeBtn");
+function setTheme(t){root.dataset.theme=t;tb.textContent=t;try{localStorage.setItem("theme2",t)}catch(e){}}
+let sv=null;try{sv=localStorage.getItem("theme2")}catch(e){}
+setTheme(sv||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));
+tb.addEventListener("click",()=>setTheme(root.dataset.theme==="dark"?"light":"dark"));
+
+// clock (IST)
+function tick(){const d=new Date();$("#clock").textContent=d.toLocaleTimeString("en-GB",{timeZone:"Asia/Kolkata"})+" IST"}
+tick();setInterval(tick,1000);
+
+// terminal typing
+(function(){
+  const lines=[
+    ["$ ","show profile"],
+    ["","name: Vasanth Kumar M"],
+    ["","role: Network Engineer, IT Infra & Ops"],
+    ["","focus: networks · servers · IT inventory"],
+    ["","site: FDDI Chennai Campus"]
+  ];
+  const el=$("#term"); let out="",li=0,ci=0;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function render(cur){el.innerHTML=out+cur+'<span class="caret"></span>'}
+  function step(){
+    if(li>=lines.length){render("");return}
+    const [p,t]=lines[li];
+    const cls=p?"p":"o";
+    if(reduce){out+=`<div><span class="${cls}">${p}</span>${t}</div>`;li++;step();return}
+    if(ci<=t.length){render(`<div><span class="${cls}">${p}</span>${t.slice(0,ci)}</div>`);ci++;setTimeout(step,p?70:22)}
+    else{out+=`<div><span class="${cls}">${p}</span>${t}</div>`;li++;ci=0;setTimeout(step,p?400:120)}
+  }
+  step();
+})();
+
+// topology canvas
+(function(){
+  const c=$("#topo"),x=c.getContext("2d");let W,H,nodes=[],pk=[];
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function css(v){return getComputedStyle(root).getPropertyValue(v).trim()}
+  function size(){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);init()}
+  function init(){
+    const n=Math.max(12,Math.round(W*H/16000));
+    nodes=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,hub:i<3}));
+    pk=[];
+  }
+  function links(){const L=[];for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<(a.hub||b.hub?170:110))L.push([a,b,d])}return L}
+  function frame(){
+    x.clearRect(0,0,W,H);
+    const line=css("--line"),acc=css("--accent"),ok=css("--ok");
+    nodes.forEach(n=>{if(!reduce){n.x+=n.vx;n.y+=n.vy}if(n.x<8||n.x>W-8)n.vx*=-1;if(n.y<8||n.y>H-8)n.vy*=-1});
+    const L=links();
+    x.lineWidth=1;
+    L.forEach(([a,b,d])=>{x.strokeStyle=line;x.globalAlpha=1-d/190;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()});
+    x.globalAlpha=1;
+    if(!reduce&&L.length&&Math.random()<.07){const l=L[Math.floor(Math.random()*L.length)];pk.push({a:l[0],b:l[1],t:0})}
+    pk=pk.filter(p=>p.t<1);
+    pk.forEach(p=>{p.t+=.02;const px=p.a.x+(p.b.x-p.a.x)*p.t,py=p.a.y+(p.b.y-p.a.y)*p.t;x.fillStyle=ok;x.shadowColor=ok;x.shadowBlur=10;x.beginPath();x.arc(px,py,2.6,0,7);x.fill();x.shadowBlur=0});
+    nodes.forEach(n=>{x.fillStyle=n.hub?acc:css("--muted");x.beginPath();x.arc(n.x,n.y,n.hub?6:3,0,7);x.fill();if(n.hub){x.strokeStyle=acc;x.globalAlpha=.35;x.beginPath();x.arc(n.x,n.y,11,0,7);x.stroke();x.globalAlpha=1}});
+    requestAnimationFrame(frame);
+  }
+  addEventListener("resize",size);size();frame();
+})();
+
+// domains
+$("#racks").innerHTML=DOMAINS.map(d=>`
+  <div class="rack rv">
+    <div class="rack-top"><span>${d.id}</span><span class="on"><span class="led"></span>ONLINE</span></div>
+    <div class="ports">${Array.from({length:24},(_,i)=>`<i class="${d.lit.includes(i)?"l":(i===13?"a":"")}"></i>`).join("")}</div>
+    <div class="rack-b"><h3>${d.t}</h3><p>${d.d}</p><div class="chips">${d.chips.map(c=>`<span class="chip">${c}</span>`).join("")}</div></div>
+  </div>`).join("");
+
+// interface table
+let port=1;
+$("#tbl").innerHTML='<thead><tr><th>Interface</th><th>Skill</th><th>Notes</th><th>Status</th></tr></thead><tbody>'+
+Object.entries(IFACES).map(([g,rows])=>`<tr class="grp"><td colspan="4"># ${g}</td></tr>`+rows.map(r=>`<tr><td>Gi0/${port++}</td><td>${r[0]}</td><td>${r[1]}</td><td class="up">up</td></tr>`).join("")).join("")+'</tbody>';
+
+// projects
+const cats=["All",...new Set(PROJECTS.map(p=>p.cat))];
+$("#tabs").innerHTML=cats.map((c,i)=>`<button class="tab ${i?"":"on"}" data-c="${c}">${c.toLowerCase()}</button>`).join("");
+$("#pg").innerHTML=PROJECTS.map(p=>`<article class="pj rv" data-c="${p.cat}" style="--c:${p.c}"><span class="id">${p.id}</span><h3>${p.title}</h3><p>${p.desc}</p><div class="chips">${p.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div></article>`).join("");
+$("#tabs").addEventListener("click",e=>{
+  const b=e.target.closest(".tab");if(!b)return;
+  $$(".tab").forEach(t=>t.classList.toggle("on",t===b));
+  $$(".pj").forEach(p=>p.classList.toggle("hide",b.dataset.c!=="All"&&p.dataset.c!==b.dataset.c));
+});
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+$$(".rv").forEach(el=>io.observe(el));
+
+// counters
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const n=+e.target.dataset.count;let k=0;const t=setInterval(()=>{k++;e.target.textContent=k;if(k>=n)clearInterval(t)},n>10?55:240)}),{threshold:.6});
+$$("[data-count]").forEach(el=>co.observe(el));
+
+// progress + active nav
+const secs=$$("main section"),ml=$$(".menu a[href^='#']");
+addEventListener("scroll",()=>{
+  const h=document.documentElement;$("#prog").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+  let cur="";secs.forEach(s=>{if(scrollY>=s.offsetTop-160)cur=s.id});
+  ml.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+cur));
+},{passive:true});
+
+// form
+$("#form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target,m=$("#msg"),b=$("#send");m.className="msg";
+  if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)||!f.message.value.trim()){m.textContent="error: fill in name, a valid email and a message.";m.classList.add("err");return}
+  if(FORM_ENDPOINT.includes("YOUR_FORM_ID")){
+    // No Formspree ID yet: open the visitor's email app with the message pre-filled.
+    const body=`Name: ${f.name.value.trim()}\nEmail: ${f.email.value.trim()}\n\n${f.message.value.trim()}`;
+    location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Portfolio message from "+f.name.value.trim())}&body=${encodeURIComponent(body)}`;
+    m.textContent="ok: opening your email app to send the message.";m.classList.add("ok");return;
+  }
+  b.disabled=true;b.textContent="sending…";
+  try{const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)});if(!r.ok)throw 0;m.textContent="ok: message delivered. Thanks!";m.classList.add("ok");f.reset()}
+  catch{m.textContent="error: could not send. Please email me directly.";m.classList.add("err")}
+  b.disabled=false;b.textContent="./send";
+});
+</script>
+</body>
+</html>
